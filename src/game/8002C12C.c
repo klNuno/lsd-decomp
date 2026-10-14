@@ -1,5 +1,9 @@
 #include "common.h"
 
+typedef struct { u8 pad[0x74]; s16 u74; s16 u76; u8 pad2[0xAC - 0x78]; } Unk_800305F4;
+extern Unk_800305F4 *D_800902E8[];
+extern s16 D_8008EA22[]; /* really a field of a bss aggregate, see hard-cases.md */
+
 INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002C12C);
 
 INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002C18C);
