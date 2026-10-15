@@ -209,6 +209,7 @@ void SsSetTableSize(s8 *arg0, s16 arg1, s16 arg2);
 void func_80032588(s32 arg0);
 s32 strlen(u8 *s);
 s8 *strcpy(s8 *dst, s8 *src);
+void func_8002FAC4(s32 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u16 arg5);
 
 s32 func_8002C12C(s32 arg0) {
     s32 temp_v0;
