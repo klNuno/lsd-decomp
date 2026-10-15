@@ -210,6 +210,11 @@ void func_80032588(s32 arg0);
 s32 strlen(u8 *s);
 s8 *strcpy(s8 *dst, s8 *src);
 void func_8002FAC4(s32 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u16 arg5);
+/* Only unk16 is used here: the asm stores the arg0 halfword at D_8008EA0C + 0x16. */
+typedef struct { s16 s0; u8 pad[0x34 - 2]; } Unk_8008D996;
+extern Unk_8008D996 D_8008D996[];
+extern u8 D_8008D7F0[];
+extern u8 D_8008D970[];
 
 s32 func_8002C12C(s32 arg0) {
     s32 temp_v0;
