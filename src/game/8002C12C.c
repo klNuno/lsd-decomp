@@ -108,6 +108,13 @@ extern u8 D_8008D9A3[];
 extern Unk_8002F2A4 *D_8006DAD4;
 void SpuVmVSetUp(s16 arg0, s16 arg1);
 s16 func_8002F3E8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
+typedef struct Unk_8002E038 {
+    u8 pad_00[0x4];
+    u8 unk4;
+    u8 unk5;
+    u8 pad_06[0x1A];
+} Unk_8002E038;
+extern Unk_8002E038 *D_8008E978;
 
 s32 func_8002C12C(s32 arg0) {
     s32 temp_v0;
