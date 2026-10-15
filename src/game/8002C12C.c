@@ -106,6 +106,8 @@ typedef struct Unk_8002F2A4 {
 extern u8 D_8008D98C[];
 extern u8 D_8008D9A3[];
 extern Unk_8002F2A4 *D_8006DAD4;
+void SpuVmVSetUp(s16 arg0, s16 arg1);
+s16 func_8002F3E8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
 
 s32 func_8002C12C(s32 arg0) {
     s32 temp_v0;
