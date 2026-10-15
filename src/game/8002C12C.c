@@ -218,6 +218,12 @@ extern u8 D_8008D970[];
 extern Unk_8002C12C D_8006D940;
 extern u8 D_8006D9BC[];
 extern Unk_8002C480_vt D_8006DA34;
+extern u8 D_8008D9B0[];
+extern u8 D_8008D9B2[];
+extern u8 D_8008D9B4[];
+extern u8 D_8008D9B6[];
+extern u8 D_8008D9B8[];
+extern u8 D_8008D9BA[];
 
 s32 func_8002C12C(s32 arg0) {
     s32 temp_v0;
