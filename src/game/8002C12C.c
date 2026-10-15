@@ -3,7 +3,14 @@
 typedef struct { u8 pad[0x74]; s16 u74; s16 u76; u8 pad2[0xAC - 0x78]; } Unk_800305F4;
 extern Unk_800305F4 *D_800902E8[];
 /* One bss record of 0x20 bytes (config/symbol_addrs.txt): bytes up to 0x15, then s16 fields. */
-typedef struct { u8 u0[0x16]; s16 u16; s16 u18; s16 u1A; s16 u1C; s16 u1E; } Unk_8008EA0C;
+typedef struct Unk_8008EA0C {
+    u8 unk0[0x16];
+    s16 unk16;
+    s16 unk18;
+    s16 unk1A;
+    s16 unk1C;
+    s16 unk1E;
+} Unk_8008EA0C;
 extern Unk_8008EA0C D_8008EA0C;
 typedef struct { u8 pad[0x60]; s32 unk60; } Unk_8002CBF4;
 s32 D_8008A8B0;
