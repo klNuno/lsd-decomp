@@ -79,6 +79,8 @@ typedef struct Unk_8002CC84 {
 extern u8 D_8008E9D0;
 s32 func_8002CF18(s32 arg0);
 void func_8002DDBC(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+/* copied from src/game/8002C12C.c */
+extern u16 D_8006DAD8[];
 
 s32 func_8002C12C(s32 arg0) {
     s32 temp_v0;
