@@ -15,12 +15,12 @@ extern Unk_8008EA0C D_8008EA0C;
 typedef struct { u8 pad[0x60]; s32 unk60; } Unk_8002CBF4;
 s32 D_8008A8B0;
 s32 D_8008A8B4;
-u8 func_800300D0(s16 arg0, s16 arg1, s16 arg2, u16 arg3);
+u8 SpuVmKeyOff(s16 arg0, s16 arg1, s16 arg2, u16 arg3);
 typedef struct Unk_8002C238 { u8 pad[0x30]; s32 unk30; } Unk_8002C238;
 typedef struct { u8 pad[0x64]; void (*unk64)(Unk_8002C238 *); } Unk_8002C238_vt;
 void *func_80026CAC(void);
-void func_80031890(s16 arg0);
-void func_80031F3C(s32 arg0);
+void SsUtKeyOffV(s16 arg0);
+void SsUtAllKeyOff(s32 arg0);
 typedef struct { u8 pad[0x56]; s16 unk56; } Unk_8002CB9C;
 void SsSetMute(s16 arg0);
 typedef struct { u8 pad[0xC]; void (*unkC)(s32); } Unk_8002C200;
@@ -80,8 +80,8 @@ typedef struct Unk_8002CC84 {
     Unk_8002CC84_vt *vt;
 } Unk_8002CC84;
 extern u8 D_8008E9D0;
-s32 func_8002CF18(s32 arg0);
-void func_8002DDBC(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 SpuVmAlloc(s32 arg0);
+void vmNoiseOn2(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 /* copied from src/game/8002C12C.c */
 extern u16 D_8006DAD8[];
 typedef struct Unk_8002C638 {
@@ -110,7 +110,7 @@ extern u8 D_8008D98C[];
 extern u8 D_8008D9A3[];
 extern Unk_8002F2A4 *D_8006DAD4;
 void SpuVmVSetUp(s16 arg0, s16 arg1);
-s16 func_8002F3E8(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
+s16 SpuVmPBVoice(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
 typedef struct Unk_8002E038 {
     u8 pad_00[0x4];
     u8 unk4;
@@ -212,7 +212,7 @@ void SsSetTableSize(s8 *arg0, s16 arg1, s16 arg2);
 void func_80032588(s32 arg0);
 s32 strlen(u8 *s);
 s8 *strcpy(s8 *dst, s8 *src);
-void func_8002FAC4(s32 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u16 arg5);
+void SpuVmKeyOn(s32 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, u16 arg5);
 /* Only unk16 is used here: the asm stores the arg0 halfword at D_8008EA0C + 0x16. */
 typedef struct { s16 s0; u8 pad[0x34 - 2]; } Unk_8008D996;
 extern Unk_8008D996 D_8008D996[];
@@ -551,9 +551,9 @@ INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002CA3C);
 
 s32 func_8002CB18(s32 arg0, s32 arg1) {
     if (arg1 < 0x18) {
-        func_80031890(arg1);
+        SsUtKeyOffV(arg1);
     } else {
-        func_80031F3C(0);
+        SsUtAllKeyOff(0);
     }
     return -1;
 }
@@ -670,65 +670,3 @@ void func_8002CD08(Unk_8002CC84 *arg0, Unk_8002CC34 *arg1) {
         arg1->unk4++;
     }
 }
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002CF18);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002D1B4);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002D6A4);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002D8E0);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002DDBC);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002DF7C);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002E038);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002E138);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002E2F8);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002E300);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002E308);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002E4D8);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002E874);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002EA44);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002EDD4);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002F20C);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002F2A4);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002F368);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002F3E8);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002F610);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002F700);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8002FAC4);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_800300D0);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_800302DC);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_800303C8);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_800303FC);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_80030404);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_80030584);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_800305F4);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_80030648);
-
-INCLUDE_ASM("asm/nonmatchings/game/8002C12C", func_8003069C);
