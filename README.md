@@ -81,8 +81,10 @@ The C, the names, the docs and the emulator checks were written by AI agents, mo
 
 Fan project, not affiliated with Asmik Ace or Osamu Sato. It ships no game asset: no executable, no disc data, no audio, no dump of the game's text or images. The source keeps only the file names and debug messages the code refers to, and you need your own copy of the game to build anything. The only game images are the small emulator screenshots that illustrate the findings. Nothing built from it is distributed. A takedown request from the rights holder will be honored.
 
+Licensing in short, with the file list in [LICENSING.md](LICENSING.md): the project's own tools and build scripts are under the MIT licence; four generated headers from splat and rabbitizer keep their own MIT licences ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)); the reconstructed game code and game headers, the configuration, the docs and the screenshots carry no licence.
+
 ## Credits
 
 Address map cross-checked against FirecatFG's lsddecomp; file formats documented by Figglewatts' libLSD and LSDView; game knowledge from the compu-lsd, dreamemulator.fandom.com and LSD Revamped wikis.
 
-Built with splat, maspsx, m2c, decomp-permuter, asm-differ, mipsmatch, objdiff, mkpsxiso, old-gcc and PCSX-Redux; Sony's library functions were identified with lab313ru's psx_psyq_signatures. `include/include_asm.h`, `macro.inc`, `labels.inc` and `gte_macros.inc` are splat's generated files (MIT, Copyright (c) 2021 Ethan Roseman).
+Built with splat, maspsx, m2c, decomp-permuter, asm-differ, mipsmatch, objdiff, mkpsxiso, old-gcc and PCSX-Redux; Sony's library functions were identified with lab313ru's psx_psyq_signatures; that database is not included here: `tools/psyq/` keeps only our match results (addresses, library, object and function names, version votes), no signature bytes. `include/include_asm.h`, `macro.inc`, `labels.inc` and `gte_macros.inc` are splat's generated files, `gte_macros.inc` taken from rabbitizer; both are MIT, full notices in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

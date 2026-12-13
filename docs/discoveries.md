@@ -120,12 +120,6 @@ The game counts your days. The number you see is the internal counter plus one, 
 
 Status: 🎮 checked in the game.
 
-<p>
-<img src="img/game/menu-day-001.png" alt="Main menu on day 1 of a new game" width="32%">
-<img src="img/game/menu-day-365.png" alt="Main menu on day 365, the last day of the first year" width="32%">
-<img src="img/game/menu-new-year.png" alt="Main menu after day 365: the counter is back on day 1" width="32%">
-</p>
-
 <details><summary>Technical details</summary>
 
 Day counter: +0x180 counts from 0; `DreamSys_AdvanceDay` @0x8005A304 increments it and at 365 sets it to 0 and increments the year at +0x17C. Code that needs the day number calls `DreamSys_GetDayNumber` @0x8005A2E4 (vtable 0x1A0), which returns day+1 and the year. `DreamSys_StartDay` @0x8005A368 saves the day at +0x88C when a dream starts and `DreamSys_EndDay` @0x8005A41C restores it before advancing.
@@ -164,11 +158,6 @@ The ending video (the erupting Mount Fuji and a countdown) does not play during 
 
 Status: 🎮 checked in the game (the end of year 1; later years are read in the code only).
 
-<p>
-<img src="img/game/hidden-ending-fuji.png" alt="Ending video: a figure rises above Mount Fuji" width="49%">
-<img src="img/game/hidden-ending-countdown.png" alt="Ending video: a countdown circle showing 3" width="49%">
-</p>
-
 <details><summary>Technical details</summary>
 
 The scene class (vtable `0x8006D3C8`, built by `Scene_New` from `main` @0x800118DC) runs its loop in `App_Run`: slot 0x50 logos, then forever slot 0x54 opening video, slot 0x58 title; when the title returns 2, slot 0x60 runs the dream (`Scene_RunDream`), and if that returns non-zero slot 0x64 `Scene_PlayEnding` plays the video returned by `Cine_GetEndingPath` (file table base `File_GetPathTable` + 0x3E04 = `ETC\ENDING.STR` @0x80085808, video index 7). `Scene_RunDream` returns 1 when `DreamSys_GetDayNumber` @0x8005A2E4 (vtable 0x1A0) returns 1 and writes a non-zero year. After a normal end, `DreamSys_EndDay` @0x8005A41C calls `DreamSys_AdvanceDay` @0x8005A304, which wraps 364 to 0 and adds a year. No other code reads the ending entry.
@@ -194,14 +183,6 @@ Status: 🎮 checked in the game, with the graph points written in; the film was
 <p>
 <img src="img/game/video-reel-graph-before.png" alt="The graph screen with the four secret points still white, just after it opens" width="49%">
 <img src="img/game/video-reel-graph-green.png" alt="The same four points turned green: two eyes above the centre, the centre, and a mouth three cells below" width="49%">
-</p>
-<p>
-<img src="img/game/video-reel-film.png" alt="The film that starts by itself after the green blink: an inverted city shot" width="49%">
-<img src="img/game/video-reel-pigeons.png" alt="Minutes later the film is still running, now on the pigeons of a special-day video" width="49%">
-</p>
-<p>
-<img src="img/game/video-reel-goldfish.png" alt="Seven and a half minutes in: a goldfish in a glass bowl" width="49%">
-<img src="img/game/video-reel-end-menu.png" alt="After the film the menu comes up by itself on Day 005" width="49%">
 </p>
 
 <details><summary>Technical details</summary>
@@ -337,11 +318,6 @@ Each special day belongs to one of 12 categories, and each category has 6 pieces
 
 Status: 🎮 checked in the game (both the video and the picture branch).
 
-<p>
-<img src="img/game/special-day-video.png" alt="A special day playing its video" width="49%">
-<img src="img/game/special-day-still.png" alt="A special day showing a still picture instead" width="49%">
-</p>
-
 <details><summary>Technical details</summary>
 
 Special-day content: `Scene_PlayCinematic` @0x8002677C reads {category, variant} through `DreamSys_GetCinematic` @0x8005A4E8 (vtable 0x1BC, the 4 bytes at +0x168) and `Cine_GetPath` @0x80049334 resolves them. For a category >= 0 the path is the table at 0x800858CC (`g_pathTable` + 0x3EC8, `Cine_GetSpecialDayPaths` @0x800492D0), 0xA8 bytes per category = 6 paths of 0x1C bytes: variants 0 and 1 are `FILM\SPDAYnnA.STR` and `B.STR`, played by `VideoScreen_New` with video id category x 2 + 14 + variant (s16 table `g_videoTable` @0x80086170); variants 2 to 5 get id -1 and show `IMG1\` or `IMG2\SPDAYnnC` to `F.TIM` through `MenuScreen_New`. With `rand() % 6` a special day is a video 1 time in 3 and a still picture 2 times in 3. The 42 entries are 13 fixed days (2, 15, 43, 81, 120, 126, 202, 259, 267, 284, 308, 328, 358, indexes 0 to 12) then a weekly run (indexes 13 to 41): every 7th day from 7 to 126, then from 134 to 204; `index % 12` names the category, so categories share days. The video branch also needs the scene's `+0x20->+0x8` flag (unknown); the 72 files exist on the disc.
@@ -381,11 +357,6 @@ The first part: 30 hidden "navigation" goals, which are [the fixed links between
 The second part: points from touching characters and objects, up to 50,000,000. So 10 navigation goals with no random link are enough on their own.
 
 Status: 🎮 checked in the game, with the values written in: a score of 10,000,000 and one kept memory made FLASHBACK appear between START and SAVE. The navigation goals are read in the code only.
-
-<p>
-<img src="img/game/flashback-locked.png" alt="Menu with the Flashback item still locked" width="49%">
-<img src="img/game/flashback-unlocked.png" alt="Menu with FLASHBACK between START and SAVE, after the score and one memory were written in" width="49%">
-</p>
 
 <details><summary>Technical details</summary>
 
@@ -1095,7 +1066,6 @@ Status: 🎮 checked in the game, both branches of each, the cyan row with the s
 <p>
 <img src="img/game/circle-wheel-touch.png" alt="Happy Town: the dreamer at the foot of the Ferris wheel, its golden frame and the red hub ahead, purple floor below" width="32%">
 <img src="img/game/circle-wheel-hub.png" alt="After CIRCLE: rising level with the wheel's patterned hub, its green spokes around, the pink sky beyond" width="32%">
-<img src="img/game/circle-wheel-video.png" alt="Without CIRCLE, the wheel's video: a green field crossed by rails, a white building and a floating diamond under big clouds" width="32%">
 </p>
 <p>
 <img src="img/game/circle-train-tunnel.png" alt="The fast train, a green engine with a pink face, coming out of its grey tunnel along the tracks toward the dreamer" width="32%">
@@ -1453,8 +1423,6 @@ Part of the saved block is unused by the game: one byte, two option-sized slots 
 
 Status: 🎮 checked in the game (the block and its "J01" mark were found in memory, and the SHAKE byte follows the menu).
 
-<img src="img/game/menu-shake.png" alt="The main menu with the SHAKE choice open: Off or On" width="60%">
-
 <details><summary>Technical details</summary>
 
 One `DreamSys` object at `0x80091530` (vtable `0x80087BDC`). Its persistent block runs from +0x178 to +0x878 (0x700 bytes, returned with that size by `DreamSys_GetSaveBlock` @0x8005A350, vtable slot 0x1B0) and starts with the magic `"J01"` written by `DreamSys_InitNewGame` @0x8005A258. Layout read so far: +0x17C year, +0x180 day (0-based), +0x184 unlock score, +0x188 navigation score, +0x18C instance score, +0x190 graph (365 pairs of s8), +0x5E0 30 navigation flags, +0x600 dynamic-link count, +0x684 500 bytes cleared at new game. Likely the memory card payload; not yet traced to the card code. (Since traced: the memory card finding below saves exactly this block. The flashback list at +0x46C to +0x5D8 also sits inside it.)
@@ -1474,8 +1442,6 @@ Saving writes the whole memory block to the card under the file name `BISLPS-015
 
 Status: 🎮 partly checked: a save made in the emulator on day 42 carries the title "LSD a Day042"; the save screen itself does not show the day.
 
-<img src="img/game/save-screen.png" alt="The save screen: Saving. Please wait." width="60%">
-
 <details><summary>Technical details</summary>
 
 Memory card: `Menu_Init` keeps the DreamSys save block (vtable 0x1B0) and its size 0x700 at +0xBC and +0xC0 of the save menu object and calls `Menu_SetTitleDay @0x8004D6AC(day number)`, which writes the day as 3 characters (`Text_FormatNumber`) into the save title `g_cardTitle` @0x8008AA18 (0x8001149C) at +0x12. `Menu_Save` @0x8004E0E4 saves through the card object's slot 0x78 with file name `g_cardFileName` @0x8008AA10 = `BISLPS-01556xxx`, that title, 0xD, 3, the block and its size; `Menu_Load` @0x8004E1C4 loads through slot 0x74. DreamSys +0x878 (read by `DreamSys_IsNeverSaved`) is the "never saved or loaded" flag, not a broken-save marker: the DreamSys constructor `DreamSys_Init` sets it at power-on, `DreamSys_EndDay` @0x8005A41C sets it again with `DreamSys_InitNewGame` @0x8005A258 on an end of type 2 (the erase combo), and `DreamSys_ClearNeverSaved` (vtable 0x1A8) clears it when a card operation reports code 0x16 (`Menu_OnCardNotify`). While it is set, `Menu_Save` zeroes the file name's first byte before the save and `Menu_CreateTitleLabel` copies `g_cardBlankComment` (19 full-width spaces) to title offset 0x18, the path every new game takes; a new game saved this way became `BISLPS-01556-01`, so a zeroed name gets a new numbered file. The file (read in the code only): `Card_WriteFileOnce` @0x8004EF6C deletes and recreates `bu00:` plus the name (`Card_MakePath` @0x8004F32C) with `(size + 0x21FF) >> 13` blocks, writes a header of 0x80 + 3 x 0x80 = 0x200 bytes (`CardSaveHeader` in `src/game/card.c`: "SC", icon flag 0x10 + 3 frames, 8 KB block count, the title, the icon palette and three 16x16 frames of `CARD\FILEICN1.TIM`), then the block rounded up to 128 bytes: 0x900 bytes, 1 block (`Card_HasSpaceOnce` @0x8004ECCC makes the same count). `Card_ReadFileOnce` @0x8004EDC0 reads the header, skips it with `(iconFlag << 7) - 0x780` and reads the block back. Below them are Sony's BIOS card calls (`InitCARD`, `_bu_init`, `open`, `write`), not game code.
@@ -1494,8 +1460,6 @@ When you save, the game offers a keyboard to type a comment. The help on screen 
 What you type goes into the save's title, right after the day number and one blank.
 
 Status: 🎮 partly checked. The keyboard and the place where the comment starts were seen in the emulator; the SELECT mode and the sounds are read in the code only.
-
-<img src="img/game/save-comment-keyboard.png" alt="The save comment keyboard over the menu: Please enter a comment, an empty field, and the help for the shoulder buttons, the d-pad and CIRCLE" width="60%">
 
 <details><summary>Technical details</summary>
 
@@ -1544,7 +1508,6 @@ Status: 🎮 checked in the game (the wipe and the frozen picture; the new save 
 
 <p>
 <img src="img/game/erase-combo-pause.png" alt="The pause on day 41, just before the combo: a small red Pause at the top of the tatami room" width="49%">
-<img src="img/game/erase-combo-day-001.png" alt="Right after SELECT held and TRIANGLE: the menu back on Day 001" width="49%">
 </p>
 
 <details><summary>Technical details</summary>
